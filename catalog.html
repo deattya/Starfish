@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en, ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог культур</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="header">
+        <h1><a href="index.html">FarmFlow</a> / Каталог культур</h1>
+    </div>
+    <div class="catalog-container">
+        <table id="crop-table">
+            <thead>
+                <tr>
+                    <th>Культура</th>
+                    <th>Тип</th>
+                    <th>Фіксация азоту</th>
+                    <th>Потреба у воді</th>
+                    <th>Глибина коріння</th>
+                    <th>Температурний діапазон</th>
+                    <th>Стійкість до засухи</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <script src="crops.js"></script>
+    <script>
+        const tbody = document.querySelector('#crop-table tbody');
+        cropsData.forEach(c => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${c.name}</td>
+                <td>${c.type}</td>
+                <td>${c.nFixation ? 'Так' : 'Ні'}</td>
+                <td>${c.waterNeed}</td>
+                <td>${c.rootDepth}</td>
+                <td>${c.tempRange[0]}–${c.tempRange[1]} °C</td>
+                <td>${c.droughtTolerance}/5</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+html, body {
+    height: 100%;
+    margin: 0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #f5f5f5; }
+
+.header {
+    height: 60px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+}
+.header h1 { font-size: 20px; color: #1a3a2a; }
+.header a { color: inherit; text-decoration: none; }
+.header a:hover { text-decoration: underline; }
+
+/* Главная */
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(135deg, #e8f5e9, #f5f5f5);
+}
+.hero h1 { font-size: 56px; color: #1a3a2a; margin-bottom: 16px; }
+.hero p { font-size: 18px; color: #555; margin-bottom: 40px; max-width: 600px; }
+.hero-actions { display: flex; gap: 16px; }
+.btn {
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 16px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.btn.primary { background: #2e7d32; color: #fff; }
+.btn.primary:hover { background: #1b5e20; }
+.btn.secondary { background: #fff; color: #2e7d32; border: 2px solid #2e7d32; }
+.btn.secondary:hover { background: #e8f5e9; }
+
+/* Карта */
+#map {
+    position: absolute;
+    top: 60px; bottom: 0; left: 0; right: 0; 
+    z-index: 1;
+}
+
+/* Боковая панель */
+.sidebar {
+    position: absolute;
+    top: 80px;
+    right: 16px;
+    width: 340px;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    background: rgba(255,255,255,0.95);
+    border-radius: 8px;
+    padding: 16px;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+.sidebar label { display: block; margin-top: 12px; font-size: 13px; font-weight: 600; color: #333; }
+.sidebar select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+.sidebar button {
+    width: 100%;
+    margin-top: 16px;
+    padding: 10px;
+    background: #2e7d32;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+.sidebar button:disabled { background: #aaa; cursor: not-allowed; }
+.sidebar button:not(:disabled):hover { background: #1b5e20; }
+
+#results-panel { margin-top: 16px; padding-top: 12px; border-top: 1px solid #ddd; }
+#results-panel h4 { font-size: 14px; color: #1a3a2a; margin-top: 12px; }
+#results-panel h5 { font-size: 13px; margin-top: 10px; }
+#climate-summary p { font-size: 13px; margin: 4px 0; }
+.seq-card {
+    background: #e8f5e9;
+    padding: 10px;
+    border-radius: 6px;
+    margin: 6px 0;
+    font-size: 13px;
+}
+#rotation-results ul { padding-left: 18px; font-size: 12px; color: #444; }
+
+/* Каталог */
+.catalog-container { padding: 24px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; font-size: 13px; }
+th { background: #2e7d32; color: #fff; font-weight: 600; }
+tr:hover { background: #f5f5f5; }

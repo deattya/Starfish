@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Планування — FarmFlow</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="header">
+        <h1><a href="index.html">FarmFlow</a> / Планування</h1>
+    </div>
+    
+    <div id="map"></div>
+    
+    <div class="sidebar" id="sidebar">
+        <h3>Параметри ділянки</h3>
+        
+        <label>Тип грунту:</label>
+        <select id="soil-type">
+            <option value="sandy">Піщаний</option>
+            <option value="loamy" selected>Суглинковий</option>
+            <option value="clay">Глиняний</option>
+        </select>
+        
+        <label>Зрошення:</label>
+        <select id="irrigation">
+            <option value="none">Ні</option>
+            <option value="limited">Обмежене</option>
+            <option value="full" selected>Повне</option>
+        </select>
+        
+        <label>Пріорітет:</label>
+        <select id="priority">
+            <option value="water">Заощадження води</option>
+            <option value="soil" selected>Здоров'я грунту</option>
+            <option value="disease">Зниження хвороб</option>
+        </select>
+        
+        <button id="analyze-btn" disabled>Аналізувати ділянку</button>
+        <p id="hint" style="font-size:12px;color:#666;">Намалюйте полігон на мапі</p>
+        
+        <div id="results-panel" style="display:none;">
+            <h4>Климатичне зведення</h4>
+            <div id="climate-summary"></div>
+            <h4>Рекомендована сівозміна</h4>
+            <div id="rotation-results"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+    <script src="crops.js"></script>
+    <script src="planner.js"></script>
+</body>
+</html>
