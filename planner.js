@@ -1,10 +1,10 @@
 //карта
 const map = L.map('map', {
     center: [20, 0],
-    zoom: 1
+    zoom: 2
 });
 
-// Search Bar ˙𐃷˙ doesn't work anymore... 
+
 const streets = L.tileLayer(
   'https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=FuWUv6um24SnX2KxQh2e',
   {
@@ -32,7 +32,7 @@ const floodRisk = L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/bes
     minZoom: 1,
     maxZoom: 9,
     noWrap: true,      
-    opacity: 0.1, // SHE'S UGLYY UGH
+    opacity: 0.1, 
     time: '2026-10-01' 
 });
 
