@@ -1,61 +1,168 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Планування — FarmFlow</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div class="header1">
-        <h1><a href="index.html" class="btnExit">Exit &nbsp;&nbsp;&nbsp;</a>FarmFlow / Планування</h1>
-    
-        
-    </div>
-    <div id="map"></div>
-    
-    <div class="sidebar" id="sidebar">
-        <h3>Параметри ділянки</h3>
-        
-        <label>Тип грунту:</label>
-        <select id="soil-type">
-            <option value="sandy">Піщаний</option>
-            <option value="loamy" selected>Суглинковий</option>
-            <option value="clay">Глиняний</option>
-        </select>
-        
-        <label>Зрошення:</label>
-        <select id="irrigation">
-            <option value="none">Ні</option>
-            <option value="limited">Обмежене</option>
-            <option value="full" selected>Повне</option>
-        </select>
-        
-        <label>Пріорітет:</label>
-        <select id="priority">
-            <option value="water">Заощадження води</option>
-            <option value="soil" selected>Здоров'я грунту</option>
-            <option value="disease">Зниження хвороб</option>
-        </select>
-        
-        <button id="analyze-btn" disabled>Аналізувати ділянку</button>
-        <p id="hint" style="font-size:12px;color:#666;">Намалюйте полігон на мапі</p>
-        
-        <div id="results-panel" style="display:none;">
-            <h4>Климатичне зведення</h4>
-            <div id="climate-summary"></div>
-            <h4>Рекомендована сівозміна</h4>
-            <div id="rotation-results"></div>
-        </div>
-    </div>
+<body class="planner">
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c6 4 9 9 9 14a9 9 0 0 1-18 0c0-5 3-10 9-14z" fill="#8fd17a"/><path d="M16 9v19M16 16l5-4M16 21l-5-4" stroke="#17301f" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+            FarmFlow
+        </a>
+        <nav class="site-nav" aria-label="Основна навігація">
+            <a href="index.html">Головна</a>
+            <a href="planner.html" aria-current="page">Планувальник</a>
+            <a href="catalog.html">Каталог</a>
+        </nav>
+    </header>
+
+    <main class="planner-main">
+        <div id="map" role="application" aria-label="Мапа для вибору ділянки"></div>
+
+        <aside class="panel" id="panel" aria-label="Параметри та результати">
+            <div class="panel-head">
+               <button type="button" class="sheet-toggle" id="panel-toggle"
+        aria-expanded="true" aria-controls="panel-body">
+        <span class="sheet-grip" aria-hidden="true"></span>
+        <span class="sheet-title">Планувальник сівозміни</span>
+    </button>
+
+    <button type="button" class="close-panel" id="close-panel"
+        aria-label="Згорнути панель">
+        &times;
+    </button> 
+            </div>
+
+            <div class="panel-body" id="panel-body">
+                <section class="card step">
+                    <h2><span class="step-n">1</span> Ділянка</h2>
+                    <p class="muted" id="hint" style="font-size:13px">Намалюйте полігон, прямокутник чи коло на мапі (інструменти праворуч угорі) або оберіть збережену ділянку нижче.</p>
+                    <div class="field-info" id="field-info" hidden></div>
+                    <div class="actions no-print" style="margin-top:10px">
+                        <button type="button" class="btn ghost small" id="locate-btn">Моє місцезнаходження</button>
+                    </div>
+                </section>
+
+                <section class="card step no-print">
+                    <h2><span class="step-n">2</span> Параметри</h2>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="soil-type">Тип ґрунту</label>
+                            <select id="soil-type">
+                                <option value="sandy">Піщаний</option>
+                                <option value="loamy" selected>Суглинковий</option>
+                                <option value="clay">Глинистий</option>
+                                <option value="chernozem">Чорнозем</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="irrigation">Зрошення</label>
+                            <select id="irrigation">
+                                <option value="none">Немає</option>
+                                <option value="limited">Обмежене</option>
+                                <option value="full">Повне</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="priority">Пріоритет</label>
+                            <select id="priority">
+                                <option value="balanced">Баланс</option>
+                                <option value="soil" selected>Здоров'я ґрунту</option>
+                                <option value="water">Заощадження води</option>
+                                <option value="disease">Зниження хвороб</option>
+                            </select>
+                        </div>
+                        <button id="analyze-btn" disabled>Аналізувати ділянку</button>
+        <p id="hint" style="font-size:12px;color:#666;">Обведіть поле на мапі</p>
+                        <div class="field">
+                            <label for="years">Горизонт плану</label>
+                            <select id="years">
+                                <option value="3">3 роки</option>
+                                <option value="4" selected>4 роки</option>
+                                <option value="5">5 років</option>
+                                <option value="6">6 років</option>
+                            </select>
+                        </div>
+                        <div class="field wide">
+                            <label for="previous">Що росло минулого сезону</label>
+                            <select id="previous"><option value="">— не знаю / нічого —</option></select>
+                        </div>
+                        <div class="field wide">
+                            <details class="fold">
+                                <summary>Виключити культури зі плану</summary>
+                                <div class="exclude-list" id="exclude-list"></div>
+                            </details>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="no-print">
+                    <button type="button" class="btn primary block" id="analyze-btn" disabled>Проаналізувати ділянку</button>
+                    <p class="status" id="status" role="status" aria-live="polite"></p>
+                </div>
+
+                <div id="results" hidden>
+                    <section class="card" id="climate-card">
+                        <h3 class="res-title">Клімат ділянки</h3>
+                        <div class="kpis" id="kpis"></div>
+                        <div id="chart"></div>
+                        <div class="advice" id="advice"></div>
+                    </section>
+
+                    <section class="card" id="fit-card" style="margin-top:12px">
+                        <h3 class="res-title">Які культури підходять</h3>
+                        <div id="fit-list"></div>
+                        <details class="fold no-fit-wrap" style="margin-top:8px">
+                            <summary>Що не підходить і чому</summary>
+                            <div class="no-fit" id="no-fit"></div>
+                        </details>
+                    </section>
+
+                    <section class="card" id="plan-card" style="margin-top:12px">
+                        <h3 class="res-title">Рекомендована сівозміна</h3>
+                        <div class="tabs no-print" id="tabs" role="tablist" aria-label="Варіанти сівозміни"></div>
+                        <div id="variants"></div>
+                        <div class="actions no-print">
+                            <button type="button" class="btn ghost small" id="print-btn">Друк / PDF</button>
+                            <button type="button" class="btn ghost small" id="copy-btn">Копіювати текст</button>
+                        </div>
+                        <div class="save-row no-print">
+                            <input type="text" id="field-name" placeholder="Назва ділянки, напр. «Північне поле»" aria-label="Назва ділянки" maxlength="60">
+                            <button type="button" class="btn primary small" id="save-btn">Зберегти</button>
+                        </div>
+                        <p class="disclaimer">Рекомендації орієнтовні: вони спираються на багаторічну кліматологію та загальні агрономічні правила. Перед рішенням звірте план з місцевим агрономом і результатами аналізу ґрунту.</p>
+                    </section>
+                </div>
+
+                <section class="card no-print" id="saved-card">
+                    <h3 class="res-title">Збережені ділянки</h3>
+                    <ul class="saved-list" id="saved-list"></ul>
+                    <p class="muted" id="saved-empty" style="font-size:13px">Поки що порожньо. Після аналізу збережіть ділянку, щоб повернутися до неї пізніше.</p>
+                </section>
+            </div>
+        </aside>
+        <button type="button" id="open-panel" class="open-panel">
+    ☰ Показати параметри
+</button>
+        <div class="toast" id="toast" role="status" hidden></div>
+    </main>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
     <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+    <script src="config.js"></script>
     <script src="crops.js"></script>
+    <script src="climate.js"></script>
+    <script src="rotation.js"></script>
     <script src="planner.js"></script>
 </body>
 </html>

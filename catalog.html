@@ -1,47 +1,63 @@
 <!DOCTYPE html>
-<html lang="en, ru">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Каталог культур</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>Каталог культур — FarmFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="header">
-        <h1><a href="index.html">FarmFlow</a> / Каталог культур</h1>
-    </div>
-    <div class="catalog-container">
-        <table id="crop-table">
-            <thead>
-                <tr>
-                    <th>Культура</th>
-                    <th>Тип</th>
-                    <th>Фіксация азоту</th>
-                    <th>Потреба у воді</th>
-                    <th>Глибина коріння</th>
-                    <th>Температурний діапазон</th>
-                    <th>Стійкість до засухи</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        </table>
-    </div>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c6 4 9 9 9 14a9 9 0 0 1-18 0c0-5 3-10 9-14z" fill="#8fd17a"/><path d="M16 9v19M16 16l5-4M16 21l-5-4" stroke="#17301f" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+            FarmFlow
+        </a>
+        <nav class="site-nav" aria-label="Основна навігація">
+            <a href="index.html">Головна</a>
+            <a href="planner.html">Планувальник</a>
+            <a href="catalog.html" aria-current="page">Каталог</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <h1 class="page-title">Каталог культур</h1>
+        <p class="page-sub">Вимоги до клімату, води й ґрунту та роль кожної культури в сівозміні.</p>
+
+        <div class="toolbar card" role="search">
+            <input type="search" id="q" placeholder="Пошук за назвою…" aria-label="Пошук культури">
+            <div class="filter-chips" id="type-filters" role="group" aria-label="Тип культури"></div>
+            <button type="button" class="filter-chips-single" id="fix-only" aria-pressed="false" style="padding:6px 13px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:13px;font-weight:600;cursor:pointer">Фіксують азот</button>
+            <select id="sort" aria-label="Сортування">
+                <option value="name">За назвою</option>
+                <option value="drought">Посухостійкість ↓</option>
+                <option value="water">Потреба у воді ↑</option>
+                <option value="temp">Температура ↑</option>
+            </select>
+            <div class="view-toggle" role="group" aria-label="Вигляд">
+                <button type="button" id="view-cards" aria-pressed="true">Картки</button>
+                <button type="button" id="view-table" aria-pressed="false">Таблиця</button>
+            </div>
+        </div>
+
+        <p class="count" id="count" aria-live="polite"></p>
+        <div id="cards" class="crop-grid"></div>
+        <div id="table" class="table-wrap" hidden>
+            <table>
+                <thead>
+                    <tr>
+                        <th data-sort="name">Культура</th><th>Тип</th><th>Азот</th><th data-sort="water">Потреба у воді</th>
+                        <th>Коріння</th><th data-sort="temp">Температура</th><th data-sort="drought">Посухостійкість</th><th>Ризик повтору</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </main>
+
     <script src="crops.js"></script>
-    <script>
-        const tbody = document.querySelector('#crop-table tbody');
-        cropsData.forEach(c => {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-                <td>${c.name}</td>
-                <td>${c.type}</td>
-                <td>${c.nFixation ? 'Так' : 'Ні'}</td>
-                <td>${c.waterNeed}</td>
-                <td>${c.rootDepth}</td>
-                <td>${c.tempRange[0]}–${c.tempRange[1]} °C</td>
-                <td>${c.droughtTolerance}/5</td>
-            `;
-            tbody.appendChild(tr);
-        });
-    </script>
+    <script src="catalog.js"></script>
 </body>
 </html>

@@ -1,22 +1,60 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FarmFlow — Crop rotation</title>
+    <meta name="description" content="FarmFlow — планувальник сівозміни за кліматом вашої ділянки">
+    <title>FarmFlow — планувальник сівозміни</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <main class="hero">
-        <div class="responsive-box">
-            <h1>FarmFlow</h1>
-            <p>By Miyuki</p>
+<body class="landing">
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c6 4 9 9 9 14a9 9 0 0 1-18 0c0-5 3-10 9-14z" fill="#8fd17a"/><path d="M16 9v19M16 16l5-4M16 21l-5-4" stroke="#17301f" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+            FarmFlow
+        </a>
+        <nav class="site-nav" aria-label="Основна навігація">
+            <a href="index.html" aria-current="page">Головна</a>
+            <a href="planner.html">Планувальник</a>
+            <a href="catalog.html">Каталог</a>
+        </nav>
+    </header>
 
+    <main>
+        <section class="hero">
+            <span class="hero-badge">Планувальник сівозміни
+            <p class="byline">By Miyuki</p></span>
+            <h1>FarmFlow</h1>
+            <p class="lead">Позначте ділянку на мапі — і отримайте план сівозміни на кілька років, підібраний за кліматом, ґрунтом і доступною водою.</p>
             <div class="hero-actions">
-                <a href="planner.html" class="btn primary">Start Planning</a>
-                <a href="catalog.html" class="btn secondary">Catalog</a>
+                <a href="planner.html" class="btn primary">Почати планування</a>
+                <a href="catalog.html" class="btn ghost">Каталог культур</a>
             </div>
-        </div>
+            
+        </section>
+
+        <section class="features" aria-label="Як це працює">
+            <article class="feature">
+                <div class="num">1</div>
+                <h3>Позначте ділянку</h3>
+                <p>Намалюйте полігон, прямокутник чи коло на супутниковій мапі. Площа в гектарах рахується автоматично.</p>
+            </article>
+            <article class="feature">
+                <div class="num">2</div>
+                <h3>Дізнайтесь клімат</h3>
+                <p>Багаторічні дані NASA POWER: температура, опади, вегетаційний період та індекс посушливості саме для вашої точки.</p>
+            </article>
+            <article class="feature">
+                <div class="num">3</div>
+                <h3>Отримайте план</h3>
+                <p>Три варіанти сівозміни по роках: з урахуванням попередника, азоту, спільних хвороб і проміжних посівів.</p>
+            </article>
+        </section>
     </main>
+    <p class="landing-foot">Рекомендації орієнтовні — зіставляйте їх із порадою місцевого агронома.</p>
 </body>
 </html>
