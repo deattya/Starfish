@@ -1,6 +1,6 @@
 # Starfish - FarmFlow
 Maded for Nasa SpaceApp Challenge Hackaton 2026.
-More Details for Task: 
+# More Details for Task: 
 Farmers around the world navigate shifting temperatures, changing rainfall patterns, water shortages, extreme weather,
 and declining soil health. These pressures make it difficult to choose crop rotations that protect fields, conserve water,
 and support long‑term resilience. Your challenge is to create a decision‑support tool that uses NASA Earth observations
